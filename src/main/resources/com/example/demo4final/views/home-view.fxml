@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<HBox fx:id="mainContainer" alignment="CENTER_LEFT" prefHeight="560.0" prefWidth="920.0" spacing="34.0" styleClass="main-menu" stylesheets="@../styles/app.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo4final.controllers.HomeController">
+    <children>
+        <VBox alignment="CENTER" prefHeight="560.0" prefWidth="360.0" spacing="20.0" styleClass="brand-panel">
+            <children>
+                <ImageView fitHeight="145.0" fitWidth="145.0" pickOnBounds="true" preserveRatio="true" styleClass="image-badge">
+                    <image>
+                        <Image url="@../images/company.png" />
+                    </image>
+                </ImageView>
+                <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="app-title" text="AutoPro Garage" textAlignment="CENTER" wrappingWidth="285.0" />
+                <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="app-subtitle" text="Mechanic Management System" textAlignment="CENTER" wrappingWidth="285.0" />
+            </children>
+            <padding>
+                <Insets bottom="35.0" left="28.0" right="28.0" top="35.0" />
+            </padding>
+        </VBox>
+
+        <VBox alignment="CENTER_LEFT" prefHeight="430.0" prefWidth="465.0" spacing="22.0" styleClass="menu-card">
+            <children>
+                <Label styleClass="screen-title" text="Main Menu" />
+                <Label styleClass="section-title" text="Choose a workshop module" />
+                <Button fx:id="OrderMngBtn" mnemonicParsing="false" onAction="#openOrderMng" prefHeight="48.0" prefWidth="390.0" styleClass="primary-button" text="Orders Management" />
+                <Button fx:id="carPartsMngBtn" mnemonicParsing="false" onAction="#openCarPartsManagement" prefHeight="48.0" prefWidth="390.0" styleClass="secondary-button" text="Car Parts Inventory" />
+            </children>
+            <padding>
+                <Insets bottom="42.0" left="40.0" right="40.0" top="42.0" />
+            </padding>
+        </VBox>
+    </children>
+    <padding>
+        <Insets bottom="0.0" left="0.0" right="34.0" top="0.0" />
+    </padding>
+</HBox>

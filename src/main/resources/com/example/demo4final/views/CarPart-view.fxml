@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<HBox fillHeight="true" prefHeight="690.0" prefWidth="1282.0" spacing="24.0" styleClass="management-window" stylesheets="@../styles/app.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo4final.controllers.CarPartsController">
+    <children>
+        <VBox prefHeight="650.0" prefWidth="375.0" spacing="12.0" styleClass="form-card">
+            <children>
+                <Label alignment="CENTER" prefWidth="330.0" styleClass="screen-title" text="Parts Inventory" textAlignment="CENTER" />
+                <ImageView fitHeight="78.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" styleClass="image-badge">
+                    <image>
+                        <Image url="@../images/Car Icon.png" />
+                    </image>
+                </ImageView>
+
+                <GridPane hgap="12.0" prefWidth="330.0" vgap="9.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="122.0" minWidth="5.0" prefWidth="118.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="220.0" minWidth="10.0" prefWidth="212.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                        <RowConstraints prefHeight="38.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label styleClass="form-label" text="Category:" />
+                        <ComboBox fx:id="categoryComboBox" prefWidth="212.0" GridPane.columnIndex="1" />
+
+                        <Label styleClass="form-label" text="Name:" GridPane.rowIndex="1" />
+                        <TextField fx:id="nameFld" promptText="Part name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label styleClass="form-label" text="Specs:" GridPane.rowIndex="2" />
+                        <TextField fx:id="specificationsFld" promptText="Specifications" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label styleClass="form-label" text="Price:" GridPane.rowIndex="3" />
+                        <TextField fx:id="priceFld" promptText="0.00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label styleClass="form-label" text="Part ID:" GridPane.rowIndex="4" />
+                        <TextField fx:id="partIdFld" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                        <Label styleClass="form-label" text="Quantity:" GridPane.rowIndex="5" />
+                        <TextField fx:id="quantityFld" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                        <Label styleClass="form-label" text="Maker:" GridPane.rowIndex="6" />
+                        <TextField fx:id="manufacturerFld" promptText="Manufacturer" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                        <Label styleClass="form-label" text="Condition:" GridPane.rowIndex="7" />
+                        <HBox alignment="CENTER_LEFT" spacing="22.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                            <children>
+                                <RadioButton fx:id="originalRadio" mnemonicParsing="false" text="Original" />
+                                <RadioButton fx:id="copyRadio" mnemonicParsing="false" text="Copy" />
+                            </children>
+                        </HBox>
+                    </children>
+                </GridPane>
+
+                <GridPane hgap="12.0" prefWidth="330.0" vgap="6.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="122.0" minWidth="5.0" prefWidth="118.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="220.0" minWidth="10.0" prefWidth="212.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints prefHeight="36.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label styleClass="form-label" text="Usage:" />
+                        <HBox alignment="CENTER_LEFT" spacing="35.0" GridPane.columnIndex="1">
+                            <children>
+                                <RadioButton fx:id="newRadio" mnemonicParsing="false" text="New" />
+                                <RadioButton fx:id="usedRadio" mnemonicParsing="false" text="Used" />
+                            </children>
+                        </HBox>
+                    </children>
+                </GridPane>
+
+                <HBox alignment="CENTER" prefWidth="330.0" spacing="8.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#addCarPart" prefHeight="35.0" prefWidth="76.0" styleClass="insert-button" text="Insert" />
+                        <Button mnemonicParsing="false" onAction="#updateCarPart" prefHeight="35.0" prefWidth="76.0" styleClass="update-button" text="Update" />
+                        <Button mnemonicParsing="false" onAction="#deleteCarPart" prefHeight="35.0" prefWidth="76.0" styleClass="delete-button" text="Delete" />
+                        <Button mnemonicParsing="false" onAction="#clearForm" prefHeight="35.0" prefWidth="76.0" styleClass="clear-button" text="Clear" />
+                    </children>
+                </HBox>
+
+                <Button mnemonicParsing="false" onAction="#goBack" prefHeight="39.0" prefWidth="330.0" styleClass="back-button" text="Back to Main Menu" />
+
+                <Text fx:id="errorMsg" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="error-text" wrappingWidth="330.0" />
+            </children>
+            <padding>
+                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+            </padding>
+        </VBox>
+
+        <VBox prefHeight="650.0" prefWidth="835.0" spacing="14.0" styleClass="table-card">
+            <children>
+                <Label styleClass="section-title" text="Garage Parts Stock" />
+                <TableView fx:id="carPartsTable" prefHeight="585.0" prefWidth="795.0">
+                    <columns>
+                        <TableColumn fx:id="categoryCol" prefWidth="100.0" text="Category" />
+                        <TableColumn fx:id="nameCol" prefWidth="110.0" text="Name" />
+                        <TableColumn fx:id="specificationsCol" prefWidth="135.0" text="Specifications" />
+                        <TableColumn fx:id="priceCol" prefWidth="75.0" text="Price" />
+                        <TableColumn fx:id="partIdCol" prefWidth="80.0" text="Part ID" />
+                        <TableColumn fx:id="quantityCol" prefWidth="75.0" text="Quantity" />
+                        <TableColumn fx:id="manufacturerCol" prefWidth="110.0" text="Manufacturer" />
+                        <TableColumn fx:id="conditionCol" prefWidth="90.0" text="Condition" />
+                        <TableColumn fx:id="usageCol" prefWidth="70.0" text="Usage" />
+                    </columns>
+                </TableView>
+            </children>
+            <padding>
+                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+            </padding>
+        </VBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</HBox>
